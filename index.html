@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>你的个人使用说明书</title>
+<meta name="description" content="10 道小题，生成一份属于你的「个人使用说明书」。仅供娱乐与自我反思参考。">
+<style>
+  /* ========== 基础与漫画风变量 ========== */
+  :root {
+    --ink: #1a1a1a;
+    --paper: #fff8e7;
+    --yellow: #ffd93d;
+    --mint: #7ae7c7;
+    --coral: #ff8a80;
+    --sky: #7ec8ff;
+    --purple: #c9a7ff;
+    --shadow: 4px 4px 0 var(--ink);
+    --radius: 18px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: "Comic Sans MS", "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", sans-serif;
+    background-color: var(--paper);
+    background-image:
+      radial-gradient(circle, rgba(26,26,26,0.12) 1.2px, transparent 1.2px);
+    background-size: 18px 18px;
+    color: var(--ink);
+    min-height: 100vh;
+    padding: 20px 14px 40px;
+    line-height: 1.6;
+  }
+
+  .wrap { max-width: 720px; margin: 0 auto; }
+
+  /* ========== 标题区 ========== */
+  .header { text-align: center; margin-bottom: 18px; }
+
+  .title-bubble {
+    display: inline-block;
+    background: var(--yellow);
+    border: 3px solid var(--ink);
+    border-radius: 22px;
+    padding: 14px 26px;
+    box-shadow: var(--shadow);
+    transform: rotate(-1.5deg);
+  }
+
+  .title-bubble h1 {
+    font-size: clamp(22px, 5vw, 34px);
+    letter-spacing: 2px;
+  }
+
+  .subtitle { margin-top: 12px; font-size: 14px; color: #444; }
+
+  /* ========== 通用卡片 ========== */
+  .card {
+    background: #fff;
+    border: 3px solid var(--ink);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 20px;
+    margin-bottom: 18px;
+  }
+
+  /* ========== 进度条 ========== */
+  .progress-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .progress-bar {
+    flex: 1;
+    height: 18px;
+    background: #fff;
+    border: 3px solid var(--ink);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 10%;
+    background: repeating-linear-gradient(
+      45deg,
+      var(--mint),
+      var(--mint) 8px,
+      #5fd4b2 8px,
+      #5fd4b2 16px
+    );
+    transition: width 0.3s ease;
+  }
+
+  .progress-text { font-size: 13px; font-weight: bold; white-space: nowrap; }
+
+  /* ========== 题目 ========== */
+  .question-text {
+    font-size: clamp(17px, 3.6vw, 21px);
+    font-weight: bold;
+    margin-bottom: 16px;
+    padding: 12px 14px;
+    background: var(--sky);
+    border: 3px solid var(--ink);
+    border-radius: 14px;
+    box-shadow: 3px 3px 0 var(--ink);
+    position: relative;
+  }
+
+  .question-text::after {
+    content: "";
+    position: absolute;
+    left: 28px;
+    bottom: -13px;
+    width: 0;
+    height: 0;
+    border-left: 10px solid transparent;
+    border-right: 10px solid transparent;
+    border-top: 13px solid var(--ink);
+  }
+
+  .question-text::before {
+    content: "";
+    position: absolute;
+    left: 31px;
+    bottom: -8px;
+    width: 0;
+    height: 0;
+    border-left: 7px solid transparent;
+    border-right: 7px solid transparent;
+    border-top: 9px solid var(--sky);
+    z-index: 1;
+  }
+
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 20px;
+  }
+
+  .option-btn {
+    font-family: inherit;
+    font-size: 16px;
+    text-align: left;
+    padding: 13px 16px;
+    background: #fff;
+    border: 3px solid var(--ink);
+    border-radius: 14px;
+    box-shadow: 3px 3px 0 var(--ink);
+    cursor: pointer;
+    transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
+    color: var(--ink);
+  }
+
+  .option-btn:hover {
+    background: #fff3c4;
+    transform: translate(-2px, -2px);
+    box-shadow: 5px 5px 0 var(--ink);
+  }
+
+  .option-btn:active {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0 var(--ink);
+  }
+
+  .option-btn .tag {
+    display: inline-block;
+    width: 24px;
+    height: 24px;
+    line-height: 20px;
+    text-align: center;
+    border: 2px solid var(--ink);
+    border-radius: 50%;
+    margin-right: 8px;
+    font-size: 13px;
+    font-weight: bold;
+    background: var(--mint);
+  }
+
+  /* ========== 底部导航（上一题） ========== */
+  .nav-row { display: flex; justify-content: flex-start; margin-top: 16px; }
+
+  .prev-btn {
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: bold;
+    padding: 8px 16px;
+    background: #fff;
+    border: 3px solid var(--ink);
+    border-radius: 12px;
+    box-shadow: 3px 3px 0 var(--ink);
+    cursor: pointer;
+    color: var(--ink);
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+  }
+
+  .prev-btn:hover {
+    background: #fff3c4;
+    transform: translate(-2px, -2px);
+    box-shadow: 5px 5px 0 var(--ink);
+  }
+
+  .prev-btn:active {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0 var(--ink);
+  }
+
+  .prev-btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+    box-shadow: 3px 3px 0 var(--ink);
+    transform: none;
+  }
+
+  /* ========== 动画 ========== */
+  .fade-in { animation: fadeIn 0.28s ease; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ========== 结果页 ========== */
+  .result-card {
+    background: #fff;
+    border: 3px solid var(--ink);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 22px 20px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .result-card::before {
+    content: "";
+    position: absolute;
+    top: -40px;
+    right: -40px;
+    width: 120px;
+    height: 120px;
+    background: radial-gradient(circle, var(--coral) 2px, transparent 2px);
+    background-size: 12px 12px;
+    opacity: 0.5;
+    border-radius: 50%;
+  }
+
+  .result-label {
+    display: inline-block;
+    background: var(--coral);
+    border: 3px solid var(--ink);
+    border-radius: 14px;
+    padding: 8px 18px;
+    font-size: clamp(20px, 4.5vw, 26px);
+    font-weight: bold;
+    box-shadow: 3px 3px 0 var(--ink);
+    margin-bottom: 16px;
+    transform: rotate(-1deg);
+  }
+
+  .result-desc {
+    font-size: 15px;
+    margin-bottom: 18px;
+    background: #fffbe8;
+    border: 2px dashed var(--ink);
+    border-radius: 12px;
+    padding: 12px 14px;
+  }
+
+  .section-title {
+    font-size: 15px;
+    font-weight: bold;
+    margin: 14px 0 8px;
+    display: inline-block;
+    background: var(--yellow);
+    border: 2px solid var(--ink);
+    border-radius: 8px;
+    padding: 3px 10px;
+  }
+
+  .result-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+
+  .result-list li {
+    background: #fff;
+    border: 2px solid var(--ink);
+    border-radius: 10px;
+    padding: 9px 12px;
+    font-size: 14px;
+    box-shadow: 2px 2px 0 var(--ink);
+  }
+
+  .result-list li::before { content: "▸ "; font-weight: bold; }
+
+  .fault-code {
+    background: var(--purple);
+    border: 3px solid var(--ink);
+    border-radius: 12px;
+    padding: 10px 14px;
+    font-size: 14px;
+    font-weight: bold;
+    box-shadow: 3px 3px 0 var(--ink);
+    margin: 10px 0;
+  }
+
+  .care-tip {
+    background: var(--mint);
+    border: 3px solid var(--ink);
+    border-radius: 12px;
+    padding: 10px 14px;
+    font-size: 14px;
+    box-shadow: 3px 3px 0 var(--ink);
+    margin-bottom: 16px;
+  }
+
+  /* ========== 按钮 ========== */
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 8px;
+  }
+
+  .action-btn {
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: bold;
+    padding: 11px 20px;
+    background: var(--yellow);
+    border: 3px solid var(--ink);
+    border-radius: 14px;
+    box-shadow: 3px 3px 0 var(--ink);
+    cursor: pointer;
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+    color: var(--ink);
+    flex: 1 1 auto;
+  }
+
+  .action-btn:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 5px 5px 0 var(--ink);
+  }
+
+  .action-btn:active {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0 var(--ink);
+  }
+
+  .action-btn.secondary { background: var(--sky); }
+
+  /* ========== 免责声明 ========== */
+  .disclaimer {
+    font-size: 12px;
+    color: #555;
+    background: #fff;
+    border: 2px dashed var(--ink);
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-top: 22px;
+    line-height: 1.7;
+  }
+
+  .disclaimer strong { color: var(--ink); }
+
+  /* ========== 隐藏 ========== */
+  .hidden { display: none !important; }
+
+  /* ========== 小装饰 ========== */
+  .deco-stars {
+    text-align: center;
+    font-size: 18px;
+    letter-spacing: 6px;
+    margin: 4px 0 12px;
+    color: var(--ink);
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- 标题区 -->
+  <div class="header">
+    <div class="title-bubble">
+      <h1>你的个人使用说明书</h1>
+    </div>
+    <p class="subtitle">10 道小题，生成一份属于你的「使用说明」</p>
+  </div>
+
+  <!-- 测试区 -->
+  <div id="quizSection">
+    <div class="card">
+      <div class="progress-wrap">
+        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+        <div class="progress-text" id="progressText">第 1 / 10 题</div>
+      </div>
+
+      <div id="questionBox">
+        <div class="question-text" id="questionText"></div>
+        <div class="options" id="optionsBox"></div>
+      </div>
+
+      <div class="nav-row">
+        <button class="prev-btn" id="prevBtn">← 上一题</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 结果区 -->
+  <div id="resultSection" class="hidden">
+    <div class="result-card">
+      <div class="deco-stars">★ ☆ ★ ☆ ★</div>
+      <div class="result-label" id="resultLabel"></div>
+      <div class="result-desc" id="resultDesc"></div>
+
+      <div class="section-title">使用说明</div>
+      <ul class="result-list" id="resultInstructions"></ul>
+
+      <div class="fault-code" id="resultFault"></div>
+      <div class="care-tip" id="resultCare"></div>
+
+      <div class="actions">
+        <button class="action-btn" id="copyBtn">复制结果文案</button>
+        <button class="action-btn secondary" id="restartBtn">重新测试</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 免责声明 -->
+  <div class="disclaimer">
+    <strong>免责声明：</strong>本测试仅供娱乐与自我反思参考，不构成任何心理诊断、医学建议或专业评估。测试结果不具有科学效度，请勿据此做出重要决定。如您有心理困扰，请咨询专业心理工作者。
+  </div>
+
+</div>
+
+<script>
+/* =========================================================
+   一、题目数据
+   维度：行动力 A / 社交电量 S / 秩序感 O
+        情绪稳定度 E / 好奇心 C / 边界感 B
+   ========================================================= */
+const QUESTIONS = [
+  {
+    q: "周一早上闹钟响了，你通常？",
+    options: [
+      { text: "立刻起床，按计划开始", scores: { A: 2, O: 2 } },
+      { text: "再躺五分钟，然后起来", scores: { E: 1, O: 1 } },
+      { text: "关掉闹钟，能拖就拖", scores: { C: 1, E: 1 } },
+      { text: "先看手机，缓一缓再说", scores: { S: 1, C: 1 } }
+    ]
+  },
+  {
+    q: "群里有人@你，你的第一反应？",
+    options: [
+      { text: "马上回复，别让人等", scores: { S: 2, A: 1 } },
+      { text: "看完内容再决定怎么回", scores: { O: 1, B: 1 } },
+      { text: "先放着，晚点统一回", scores: { B: 2, E: 1 } },
+      { text: "有点紧张，先想措辞", scores: { E: 1, B: 1 } }
+    ]
+  },
+  {
+    q: "周末突然多出半天自由时间，你会？",
+    options: [
+      { text: "立刻安排一件想做的事", scores: { A: 2, C: 1 } },
+      { text: "约人见面或聊聊天", scores: { S: 2 } },
+      { text: "在家躺着，什么都不干", scores: { E: 2, B: 1 } },
+      { text: "随便逛逛，看心情", scores: { C: 2 } }
+    ]
+  },
+  {
+    q: "朋友临时取消约饭，你心里？",
+    options: [
+      { text: "有点失落，但能理解", scores: { E: 2 } },
+      { text: "正好，省得出门了", scores: { B: 2, E: 1 } },
+      { text: "马上看看还能约谁", scores: { S: 2, A: 1 } },
+      { text: "改天再约，没什么", scores: { E: 1, O: 1 } }
+    ]
+  },
+  {
+    q: "面对一份新任务，你最先做什么？",
+    options: [
+      { text: "列清单，拆步骤", scores: { O: 2, A: 1 } },
+      { text: "先动手做，边做边想", scores: { A: 2, C: 1 } },
+      { text: "先问清楚要求再开始", scores: { O: 1, B: 1 } },
+      { text: "找找有没有类似参考", scores: { C: 2 } }
+    ]
+  },
+  {
+    q: "你手机相册里最多的是？",
+    options: [
+      { text: "工作截图和资料", scores: { O: 2, A: 1 } },
+      { text: "风景、食物、随手拍", scores: { C: 2 } },
+      { text: "和朋友家人的合照", scores: { S: 2 } },
+      { text: "表情包和搞笑图", scores: { C: 1, S: 1 } }
+    ]
+  },
+  {
+    q: "遇到争论时，你更倾向？",
+    options: [
+      { text: "摆事实讲道理", scores: { O: 2, A: 1 } },
+      { text: "先听对方说完", scores: { E: 2, B: 1 } },
+      { text: "不想争，转移话题", scores: { B: 2, E: 1 } },
+      { text: "看情况，该说就说", scores: { A: 1, C: 1 } }
+    ]
+  },
+  {
+    q: "你通常什么时候回消息？",
+    options: [
+      { text: "看到就回，基本秒回", scores: { S: 2, A: 1 } },
+      { text: "集中一个时间段回", scores: { O: 2, B: 1 } },
+      { text: "想回的时候才回", scores: { B: 2, C: 1 } },
+      { text: "经常忘了回", scores: { C: 1, E: 1 } }
+    ]
+  },
+  {
+    q: "你更容易被哪种人吸引？",
+    options: [
+      { text: "靠谱、说到做到的人", scores: { O: 2, A: 1 } },
+      { text: "有趣、点子多的人", scores: { C: 2 } },
+      { text: "温和、让人放松的人", scores: { E: 2, S: 1 } },
+      { text: "有分寸、不越界的人", scores: { B: 2 } }
+    ]
+  },
+  {
+    q: "睡前最后一件事通常是？",
+    options: [
+      { text: "定好明天闹钟和计划", scores: { O: 2, A: 1 } },
+      { text: "刷会儿手机放松", scores: { C: 1, E: 1 } },
+      { text: "和朋友聊几句", scores: { S: 2 } },
+      { text: "放空，什么都不想", scores: { E: 2, B: 1 } }
+    ]
+  }
+];
+
+/* =========================================================
+   二、结果类型（去重版标签）
+   ========================================================= */
+const RESULTS = {
+  A: {
+    label: "进度条本条",
+    desc: "你倾向于把想法尽快变成行动，遇到事情习惯先动手推进。做事有节奏感，不太喜欢拖延，也愿意为结果负责。在团队中，你常是那个把计划落地的人。",
+    instructions: [
+      "适合承担需要推进和收尾的任务",
+      "沟通时直接给结论，效率更高",
+      "给你明确目标，比给模糊方向更有效"
+    ],
+    fault: "E404：连续处理琐事超过两小时，需要重启",
+    care: "偶尔允许自己慢下来，不必每件事都立刻完成。"
+  },
+  S: {
+    label: "气氛组永动机",
+    desc: "你倾向于从与人互动中获得能量，对关系变化比较敏感。你通常愿意回应他人，也容易成为群体中的连接点。独处对你来说是休息，而不是必需。",
+    instructions: [
+      "适合需要协调和连接人的场景",
+      "给你反馈和回应，会让你更有动力",
+      "长时间独处后，需要一次轻松社交回血"
+    ],
+    fault: "E503：社交电量低于20%时，回复会变慢",
+    care: "留一点只属于自己的安静时间，也是一种充电。"
+  },
+  O: {
+    label: "备忘录成精",
+    desc: "你倾向于提前规划、整理信息，喜欢事情在可预期的范围内推进。面对复杂任务时，你通常会先拆解再行动。秩序感让你安心，也让你在混乱中保持稳定。",
+    instructions: [
+      "适合需要计划和梳理的工作",
+      "提前告知变化，比临时通知更友好",
+      "给你清单和边界，你会发挥得更稳"
+    ],
+    fault: "E409：计划被临时打乱时，需要十分钟缓冲",
+    care: "允许少量意外进入计划，不必把所有事都排满。"
+  },
+  E: {
+    label: "情绪恒温器",
+    desc: "你倾向于用平和的方式处理起伏，不太容易被一时情绪带着走。面对变化时，你通常会先观察再回应。你的稳定感常让身边的人觉得安心。",
+    instructions: [
+      "适合需要耐心和承接的场景",
+      "给你空间消化，比催促更有效",
+      "你不常表达需求，但同样需要被照顾"
+    ],
+    fault: "E200：长期压抑情绪后，可能突然需要独处",
+    care: "稳定不等于没有情绪，记得偶尔说出来。"
+  },
+  C: {
+    label: "脑洞弹射器",
+    desc: "你倾向于被新鲜事物吸引，想法多、切换快。你通常能从不同角度看待问题，也愿意尝试没做过的事。重复对你来说是消耗，变化才是燃料。",
+    instructions: [
+      "适合需要创意和探索的任务",
+      "给你自由度和新鲜感，你会更投入",
+      "帮你收尾的人，会让你的想法真正落地"
+    ],
+    fault: "E302：同时开启超过三个新计划时，容易卡顿",
+    care: "给灵感留一个出口，也给完成留一点时间。"
+  },
+  B: {
+    label: "勿扰模式本体",
+    desc: "你倾向于保留自己的节奏和空间，对人际距离有清楚的感受。你通常不轻易被打扰，也不喜欢过度介入他人。边界感让你自在，也让你更尊重别人的界限。",
+    instructions: [
+      "适合需要独立完成的工作",
+      "提前预约比突然打扰更合适",
+      "你不太主动求助，但可以试着说出来"
+    ],
+    fault: "E403：边界被反复越过时，会进入静默模式",
+    care: "边界可以清晰，也可以偶尔为信任的人打开一点。"
+  }
+};
+
+/* 并列时的优先级 */
+const PRIORITY = ["A", "O", "S", "E", "C", "B"];
+
+/* =========================================================
+   三、状态与逻辑
+   ========================================================= */
+let currentIndex = 0;
+let scores = { A: 0, S: 0, O: 0, E: 0, C: 0, B: 0 };
+let answers = new Array(QUESTIONS.length).fill(null);
+
+const progressFill = document.getElementById("progressFill");
+const progressText = document.getElementById("progressText");
+const questionText = document.getElementById("questionText");
+const optionsBox = document.getElementById("optionsBox");
+const questionBox = document.getElementById("questionBox");
+const quizSection = document.getElementById("quizSection");
+const resultSection = document.getElementById("resultSection");
+const prevBtn = document.getElementById("prevBtn");
+
+/* 渲染当前题目 */
+function renderQuestion() {
+  const q = QUESTIONS[currentIndex];
+  progressText.textContent = `第 ${currentIndex + 1} / ${QUESTIONS.length} 题`;
+  progressFill.style.width = `${((currentIndex + 1) / QUESTIONS.length) * 100}%`;
+
+  questionText.textContent = q.q;
+  optionsBox.innerHTML = "";
+
+  const letters = ["A", "B", "C", "D"];
+  const selectedIdx = answers[currentIndex];
+
+  q.options.forEach((opt, i) => {
+    const btn = document.createElement("button");
+    btn.className = "option-btn";
+    btn.innerHTML = `<span class="tag">${letters[i]}</span>${opt.text}`;
+
+    if (selectedIdx === i) {
+      btn.style.background = "#fff3c4";
+      btn.style.borderWidth = "4px";
+    }
+
+    btn.addEventListener("click", () => selectOption(i));
+    optionsBox.appendChild(btn);
+  });
+
+  prevBtn.disabled = currentIndex === 0;
+
+  questionBox.classList.remove("fade-in");
+  void questionBox.offsetWidth;
+  questionBox.classList.add("fade-in");
+}
+
+/* 选择选项 */
+function selectOption(optionIndex) {
+  const q = QUESTIONS[currentIndex];
+  const chosenScores = q.options[optionIndex].scores;
+
+  if (answers[currentIndex] !== null) {
+    const oldScores = q.options[answers[currentIndex]].scores;
+    for (const key in oldScores) {
+      if (scores[key] !== undefined) scores[key] -= oldScores[key];
+    }
+  }
+
+  answers[currentIndex] = optionIndex;
+  for (const key in chosenScores) {
+    if (scores[key] !== undefined) scores[key] += chosenScores[key];
+  }
+
+  currentIndex++;
+  if (currentIndex < QUESTIONS.length) {
+    renderQuestion();
+  } else {
+    showResult();
+  }
+}
+
+/* 上一题 */
+prevBtn.addEventListener("click", () => {
+  if (currentIndex === 0) return;
+  currentIndex--;
+  renderQuestion();
+});
+
+/* 计算结果 */
+function computeResultKey() {
+  let maxScore = -1;
+  let candidates = [];
+  for (const key in scores) {
+    if (scores[key] > maxScore) {
+      maxScore = scores[key];
+      candidates = [key];
+    } else if (scores[key] === maxScore) {
+      candidates.push(key);
+    }
+  }
+  for (const p of PRIORITY) {
+    if (candidates.includes(p)) return p;
+  }
+  return candidates[0];
+}
+
+/* 显示结果 */
+function showResult() {
+  const key = computeResultKey();
+  const r = RESULTS[key];
+
+  document.getElementById("resultLabel").textContent = r.label;
+  document.getElementById("resultDesc").textContent = r.desc;
+
+  const ul = document.getElementById("resultInstructions");
+  ul.innerHTML = "";
+  r.instructions.forEach(item => {
+    const li = document.createElement("li");
+    li.textContent = item;
+    ul.appendChild(li);
+  });
+
+  document.getElementById("resultFault").textContent = "故障代码：" + r.fault;
+  document.getElementById("resultCare").textContent = "保养建议：" + r.care;
+
+  quizSection.classList.add("hidden");
+  resultSection.classList.remove("hidden");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+/* 复制结果文案 */
+document.getElementById("copyBtn").addEventListener("click", () => {
+  const key = computeResultKey();
+  const r = RESULTS[key];
+  const text =
+    `【我的个人使用说明书】\n` +
+    `人格标签：${r.label}\n` +
+    `${r.desc}\n\n` +
+    `使用说明：\n` +
+    r.instructions.map((x, i) => `${i + 1}. ${x}`).join("\n") +
+    `\n\n故障代码：${r.fault}\n` +
+    `保养建议：${r.care}\n` +
+    `（仅供娱乐参考）`;
+
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => {
+      const btn = document.getElementById("copyBtn");
+      const old = btn.textContent;
+      btn.textContent = "已复制 ✓";
+      setTimeout(() => { btn.textContent = old; }, 1500);
+    }).catch(() => fallbackCopy(text));
+  } else {
+    fallbackCopy(text);
+  }
+});
+
+/* 兼容旧浏览器复制 */
+function fallbackCopy(text) {
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  ta.style.position = "fixed";
+  ta.style.opacity = "0";
+  document.body.appendChild(ta);
+  ta.select();
+  try {
+    document.execCommand("copy");
+    const btn = document.getElementById("copyBtn");
+    const old = btn.textContent;
+    btn.textContent = "已复制 ✓";
+    setTimeout(() => { btn.textContent = old; }, 1500);
+  } catch (e) {
+    alert("复制失败，请手动选择文字复制。");
+  }
+  document.body.removeChild(ta);
+}
+
+/* 重新测试 */
+document.getElementById("restartBtn").addEventListener("click", () => {
+  currentIndex = 0;
+  scores = { A: 0, S: 0, O: 0, E: 0, C: 0, B: 0 };
+  answers = new Array(QUESTIONS.length).fill(null);
+  resultSection.classList.add("hidden");
+  quizSection.classList.remove("hidden");
+  renderQuestion();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+/* 初始化 */
+renderQuestion();
+</script>
+</body>
+</html>
